@@ -2083,3 +2083,33 @@ footer p {
 .requests-section > p {
     margin-bottom: 20px;
 }
+
+/* Week 10: Administrator Dashboard */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-responsive table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.table-responsive th,
+.table-responsive td {
+    padding: .75rem;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.table-responsive th {
+    font-weight: 700;
+}
+
+.inline-form {
+    display: inline-block;
+    margin: .15rem;
+}
