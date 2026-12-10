@@ -1,4 +1,3 @@
-
 const userA = {
   email: Cypress.env("userAEmail") || "User3@example.com",
   password: Cypress.env("userAPassword") || "Testing@12",
