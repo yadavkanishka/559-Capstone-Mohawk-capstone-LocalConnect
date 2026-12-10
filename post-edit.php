@@ -33,7 +33,7 @@ if (!$post) {
 /*
  * Only the owner can edit their post
  */
-if ((int)$post['user_id'] !== (int)current_user()['id']) {
+if (!is_admin() && ((int)$post['user_id'] !== (int)current_user()['id'])) {
     flash('error', 'You can only edit your own posts.');
     redirect('/posts.php');
 }
@@ -78,6 +78,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
      */
     if (empty($errors)) {
 
+        if (is_admin()) {
+
         $stmt = $pdo->prepare("
             UPDATE posts
             SET
@@ -86,7 +88,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 required_skills = ?,
                 location = ?
             WHERE id = ?
-              AND user_id = ?
+        ");
+
+        $stmt->execute([
+            $title,
+            $description,
+            $required_skills,
+            $location,
+            $post_id
+        ]);
+
+    } else {
+
+        $stmt = $pdo->prepare("
+            UPDATE posts
+            SET
+                title = ?,
+                description = ?,
+                required_skills = ?,
+                location = ?
+            WHERE id = ?
+            AND user_id = ?
         ");
 
         $stmt->execute([
@@ -97,7 +119,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $post_id,
             current_user()['id']
         ]);
-
+    }
         flash('success', 'Post updated successfully.');
 
         redirect('/posts.php');
