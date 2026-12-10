@@ -1,9 +1,6 @@
-
-const baseUrl = 'http://localhost/559-Capstone-Mohawk-capstone-LocalConnect';
-
 describe('LocalConnect Collaboration Posts', () => {
     beforeEach(() => {
-        cy.visit(`${baseUrl}/login.php`);
+        cy.visit("/login.php");
 
         cy.get('input[name="email"]').type('User3@example.com');
         cy.get('input[name="password"]').type('Testing@12');
@@ -13,7 +10,7 @@ describe('LocalConnect Collaboration Posts', () => {
     });
 
     it('TC-POST1 - User can open the create collaboration form', () => {
-        cy.visit(`${baseUrl}/post-create.php`);
+        cy.visit(`/post-create.php`);
 
         cy.contains('h1', 'Create a Collaboration').should('be.visible');
         cy.get('input[name="title"]').should('be.visible');
@@ -25,7 +22,7 @@ describe('LocalConnect Collaboration Posts', () => {
     });
 
     it('TC-POST2 - Empty required fields are rejected by the form', () => {
-        cy.visit(`${baseUrl}/post-create.php`);
+        cy.visit(`/post-create.php`);
 
         cy.get('input[name="title"]').should('have.attr', 'required');
         cy.get('textarea[name="description"]').should('have.attr', 'required');
@@ -36,7 +33,7 @@ describe('LocalConnect Collaboration Posts', () => {
         const editedTitle = `${originalTitle} - Edited`;
 
         // Create a collaboration
-        cy.visit(`${baseUrl}/post-create.php`);
+        cy.visit(`/post-create.php`);
 
         cy.get('input[name="title"]').type(originalTitle);
         cy.get('textarea[name="description"]')
@@ -86,7 +83,7 @@ describe('LocalConnect Collaboration Posts', () => {
         const title = `Cypress Unauthorized Edit ${Date.now()}`;
 
         // User3 creates the post.
-        cy.visit(`${baseUrl}/post-create.php`);
+        cy.visit('/post-create.php');
         cy.get('input[name="title"]').type(title);
         cy.get('textarea[name="description"]').type('Authorization test post.');
         cy.get('textarea[name="required_skills"]').type('PHP');
@@ -108,14 +105,14 @@ describe('LocalConnect Collaboration Posts', () => {
 
                 // Switch to User2's session.
                 cy.clearCookies();
-                cy.visit(`${baseUrl}/login.php`);
+                cy.visit('/login.php');
                 cy.get('input[name="email"]').type('user2@testing.com');
                 cy.get('input[name="password"]').type('Username@12');
                 cy.get('button[type="submit"]').click();
                 cy.url().should('include', '/dashboard.php');
 
                 // Attempt to edit User3's post.
-                cy.visit(`${baseUrl}/post-edit.php?id=${postId}`);
+                cy.visit(`/post-edit.php?id=${postId}`);
 
                 // The application should redirect unauthorized users.
                 cy.url().should('include', '/posts.php');
@@ -129,7 +126,7 @@ describe('LocalConnect Collaboration Posts', () => {
         const title = `Cypress Unauthorized Delete ${Date.now()}`;
 
         // User3 creates the post.
-        cy.visit(`${baseUrl}/post-create.php`);
+        cy.visit('/post-create.php');
         cy.get('input[name="title"]').type(title);
         cy.get('textarea[name="description"]').type('Authorization test post.');
         cy.get('textarea[name="required_skills"]').type('PHP');
@@ -151,14 +148,14 @@ describe('LocalConnect Collaboration Posts', () => {
 
                 // Switch to User2's session.
                 cy.clearCookies();
-                cy.visit(`${baseUrl}/login.php`);
+                cy.visit('/login.php');
                 cy.get('input[name="email"]').type('user2@testing.com');
                 cy.get('input[name="password"]').type('Username@12');
                 cy.get('button[type="submit"]').click();
                 cy.url().should('include', '/dashboard.php');
 
                 // Obtain a valid CSRF token for User2's session.
-                cy.visit(`${baseUrl}/post-create.php`);
+                cy.visit('/post-create.php');
                 cy.get('input[name="csrf"]')
                     .should('exist')
                     .invoke('val')
@@ -166,7 +163,7 @@ describe('LocalConnect Collaboration Posts', () => {
                         // Attempt to delete User3's post using User2's session.
                         cy.request({
                             method: 'POST',
-                            url: `${baseUrl}/post-delete.php`,
+                            url: '/post-delete.php',
                             form: true,
                             body: {
                                 post_id: postId,
@@ -179,7 +176,7 @@ describe('LocalConnect Collaboration Posts', () => {
                     });
 
                 // Verify that the owner's post still exists.
-                cy.visit(`${baseUrl}/posts.php`);
+                cy.visit('/posts.php');
                 cy.contains('h3.post-title', title).should('be.visible');
             });
     });
@@ -187,7 +184,7 @@ describe('LocalConnect Collaboration Posts', () => {
     it('TC-POST6 - Logged-out visitor cannot access the create post page', () => {
         cy.clearCookies();
 
-        cy.visit(`${baseUrl}/post-create.php`);
+        cy.visit('/post-create.php');
 
         // A visitor should be redirected to the login page.
         cy.url().should('include', '/login.php');
