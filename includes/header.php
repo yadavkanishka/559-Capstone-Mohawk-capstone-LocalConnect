@@ -17,7 +17,7 @@ if (!isset($page_title)) {
 <body>
 
 
-<nav class="navbar">
+<nav class="navbar" aria-label="Main navigation">
     <div class="container">
         <a href="/index.php" class="brand">
             <span class="dot">L</span>

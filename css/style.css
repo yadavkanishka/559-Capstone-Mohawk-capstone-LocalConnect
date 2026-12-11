@@ -2113,3 +2113,19 @@ footer p {
     display: inline-block;
     margin: .15rem;
 }
+
+/* Accessibility: improve text contrast */
+:root {
+    --muted: #625E70;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #625E70;
+    opacity: 1;
+}
+
+.creator-label,
+.optional-label {
+    color: #625E70;
+}

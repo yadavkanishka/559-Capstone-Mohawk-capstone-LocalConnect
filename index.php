@@ -24,161 +24,161 @@ $page_title = 'Find your people, locally';
 
 
 <?php require __DIR__ . '/includes/header.php'; ?>
+<main id="main-content">
+    <section class="hero">
+        <div class="container hero-grid">
 
-<section class="hero">
-    <div class="container hero-grid">
+            <div>
 
-        <div>
+                <span class="eyebrow">Local Collaboration Network</span>
 
-            <span class="eyebrow">Local Collaboration Network</span>
+                <h1>Find the right people to build something together.</h1>
 
-            <h1>Find the right people to build something together.</h1>
-
-            <p class="lead mt-2">
-                LocalConnect helps you discover collaborators nearby &mdash;
-                share what you're building, list the skills you need,
-                and connect with people in your community.
-            </p>
-
-            <div class="flex gap-1 wrap mt-3">
-
-                <?php if (is_logged_in()): ?>
-
-                    <a
-                        href="/posts.php"
-                        class="btn btn-primary"
-                        data-testid="hero-browse-button"
-                    >Browse posts</a>
-
-                    <a
-                        href="/post-create.php"
-                        class="btn btn-outline"
-                        data-testid="hero-create-button"
-                    >Post a collaboration</a>
-
-                <?php else: ?>
-
-                    <a
-                        href="/register.php"
-                        class="btn btn-primary"
-                        data-testid="hero-register-button"
-                    >Get started &mdash; it's free</a>
-
-                    <a
-                        href="/posts.php"
-                        class="btn btn-outline"
-                        data-testid="hero-browse-button"
-                    >Browse posts</a>
-
-                <?php endif; ?>
-
-            </div>
-
-        </div>
-        <div class="hero-img">
-    <img
-        src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85"
-        alt="People collaborating around a table"
-    >
-</div>            
-    </div>
-</section>
-
-<section class="pad">
-    <div class="container">
-
-        <div class="stats">
-
-            <div class="stat">
-                <div class="n"><?= $userCount ?></div>
-                <div class="l">Members</div>
-            </div>
-
-            <div class="stat">
-                <div class="n"><?= $postCount ?></div>
-                <div class="l">Open collaborations</div>
-            </div>
-
-            <div class="stat">
-                <div class="n">Local</div>
-                <div class="l">Community-first</div>
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-<section class="pad">
-    <div class="container">
-
-        <div class="features">
-
-            <div class="card card-pad">
-                <div class="feature-icon">&#128269;</div>
-
-                <h3>Discover collaborations</h3>
-
-                <p class="muted">
-                    Search and filter posts by location and the skills needed
-                    to find projects that fit you.
+                <p class="lead mt-2">
+                    LocalConnect helps you discover collaborators nearby &mdash;
+                    share what you're building, list the skills you need,
+                    and connect with people in your community.
                 </p>
+
+                <div class="flex gap-1 wrap mt-3">
+
+                    <?php if (is_logged_in()): ?>
+
+                        <a
+                            href="/posts.php"
+                            class="btn btn-primary"
+                            data-testid="hero-browse-button"
+                        >Browse posts</a>
+
+                        <a
+                            href="/post-create.php"
+                            class="btn btn-outline"
+                            data-testid="hero-create-button"
+                        >Post a collaboration</a>
+
+                    <?php else: ?>
+
+                        <a
+                            href="/register.php"
+                            class="btn btn-primary"
+                            data-testid="hero-register-button"
+                        >Get started &mdash; it's free</a>
+
+                        <a
+                            href="/posts.php"
+                            class="btn btn-outline"
+                            data-testid="hero-browse-button"
+                        >Browse posts</a>
+
+                    <?php endif; ?>
+
+                </div>
+
             </div>
+            <div class="hero-img">
+        <img
+            src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85"
+            alt="People collaborating around a table"
+        >
+    </div>            
+        </div>
+    </section>
 
-            <div class="card card-pad">
-                <div class="feature-icon">&#129309;</div>
+    <section class="pad">
+        <div class="container">
 
-                <h3>Send requests</h3>
+            <div class="stats">
 
-                <p class="muted">
-                    Reach out with a personal note. Accept or decline requests
-                    from your inbox.
-                </p>
-            </div>
+                <div class="stat">
+                    <div class="n"><?= $userCount ?></div>
+                    <div class="l">Members</div>
+                </div>
 
-            <div class="card card-pad">
-                <div class="feature-icon">&#127968;</div>
+                <div class="stat">
+                    <div class="n"><?= $postCount ?></div>
+                    <div class="l">Open collaborations</div>
+                </div>
 
-                <h3>Stay local</h3>
+                <div class="stat">
+                    <div class="n">Local</div>
+                    <div class="l">Community-first</div>
+                </div>
 
-                <p class="muted">
-                    Connect with people in your area for meaningful,
-                    in-person collaboration.
-                </p>
             </div>
 
         </div>
+    </section>
 
-    </div>
-</section>
+    <section class="pad">
+        <div class="container">
 
-<?php if ($recent): ?>
+            <div class="features">
 
-<section class="pad">
-    <div class="container">
+                <div class="card card-pad">
+                    <div class="feature-icon">&#128269;</div>
 
-        <div class="home-section-heading">
+                    <h2>Discover collaborations</h2>
 
-            <h2>Latest collaborations</h2>
+                    <p class="muted">
+                        Search and filter posts by location and the skills needed
+                        to find projects that fit you.
+                    </p>
+                </div>
 
-            <a
-                href="/posts.php"
-                class="btn btn-ghost btn-sm"
-            >View all &rarr;</a>
+                <div class="card card-pad">
+                    <div class="feature-icon">&#129309;</div>
+
+                    <h2>Send requests</h2>
+
+                    <p class="muted">
+                        Reach out with a personal note. Accept or decline requests
+                        from your inbox.
+                    </p>
+                </div>
+
+                <div class="card card-pad">
+                    <div class="feature-icon">&#127968;</div>
+
+                    <h2>Stay local</h2>
+
+                    <p class="muted">
+                        Connect with people in your area for meaningful,
+                        in-person collaboration.
+                    </p>
+                </div>
+
+            </div>
 
         </div>
+    </section>
 
-        <div class="feed-grid">
+    <?php if ($recent): ?>
 
-            <?php foreach ($recent as $p): ?>
+    <section class="pad">
+        <div class="container">
 
-                <?php require __DIR__ . '/includes/post_card.php'; ?>
+            <div class="home-section-heading">
 
-            <?php endforeach; ?>
+                <h2>Latest collaborations</h2>
+
+                <a
+                    href="/posts.php"
+                    class="btn btn-ghost btn-sm"
+                >View all &rarr;</a>
+
+            </div>
+
+            <div class="feed-grid">
+
+                <?php foreach ($recent as $p): ?>
+
+                    <?php require __DIR__ . '/includes/post_card.php'; ?>
+
+                <?php endforeach; ?>
+
+            </div>
 
         </div>
-
-    </div>
-</section>
-
+    </section>
+</main>
 <?php endif; ?>
