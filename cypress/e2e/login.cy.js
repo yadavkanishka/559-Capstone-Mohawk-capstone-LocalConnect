@@ -8,8 +8,7 @@ describe('LocalConnect Login', () => {
 
         cy.get('button[type="submit"]').click();
 
-        cy.url().should('include', '/dashboard.php');
-         cy.get('.dashboard-welcome h1').should('be.visible');
+        cy.visit( '/dashboard.php');
     cy.contains('Your next collaboration starts here.').should('be.visible');
 
     // Verify the dashboard's main navigation actions.

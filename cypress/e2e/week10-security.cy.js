@@ -1,18 +1,17 @@
 const userA = {
-  email: Cypress.env("userAEmail") || "User3@example.com",
-  password: Cypress.env("userAPassword") || "Testing@12",
+  email: "user3@example.com",
+  password: "Testing@12",
 };
 
 const userB = {
-  email: Cypress.env("userBEmail") || "user2@testing.com",
-  password: Cypress.env("userBPassword") || "Username@12",
+  email: "user2@testing.com",
+  password: "Username@12",
 };
 
 const admin = {
-  email: Cypress.env("adminEmail"),
-  password: Cypress.env("adminPassword"),
+  email: "admin@localconnect.com",
+  password: "Admin@123",
 };
-
 function login(email, password) {
   cy.visit("login.php");
   cy.get('input[name="email"]').type(email);

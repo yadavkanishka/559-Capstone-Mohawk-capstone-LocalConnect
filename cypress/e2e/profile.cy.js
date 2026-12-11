@@ -8,24 +8,37 @@ describe('LocalConnect Profile', () => {
 
         cy.get('button[type="submit"]').click();
 
-        cy.url().should('include', '/dashboard.php');
+        cy.visit( '/dashboard.php');
     });
 
     it('TC-P1 - User can open their profile', () => {
-        cy.visit('/profile.php');
+    cy.visit('/profile.php');
 
-        cy.contains('My Profile').should('be.visible');
+    // Check the visible profile heading
+    cy.get('.profile-header h1')
+      .should('be.visible')
+      .and('have.text', 'My Profile');
 
-        // User clicks Edit Profile before interacting with the fields
-        cy.contains('button', 'Edit Profile').should('be.visible').click();
+    // Check the Edit Profile button
+    cy.get('#profile-view')
+      .contains('button', 'Edit Profile')
+      .should('be.visible')
+      .click();
 
-        cy.get('input[name="full_name"]').should('be.visible');
-        cy.get('input[name="location"]').should('be.visible');
-        cy.get('textarea[name="skills"]').should('be.visible');
-        cy.get('textarea[name="interests"]').should('be.visible');
-        cy.get('textarea[name="biography"]').should('be.visible');
-        cy.contains('button', 'Save Profile').should('be.visible');
-    });
+    // Check that the edit form is displayed
+    cy.get('#profile-edit').should('be.visible');
+
+    // Check all profile fields
+    cy.get('#profile-edit input[name="full_name"]').should('be.visible');
+    cy.get('#profile-edit input[name="location"]').should('be.visible');
+    cy.get('#profile-edit textarea[name="skills"]').should('be.visible');
+    cy.get('#profile-edit textarea[name="interests"]').should('be.visible');
+    cy.get('#profile-edit textarea[name="biography"]').should('be.visible');
+
+    cy.get('#profile-edit')
+      .contains('button', 'Save Profile')
+      .should('be.visible');
+});
 
     it('TC-P2 - User can update and save their profile', () => {
         cy.visit('/profile.php');

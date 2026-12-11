@@ -71,7 +71,7 @@ describe('LocalConnect Search, Filter and Sort', () => {
         cy.get('input[name="title"]').type(title);
         cy.get('textarea[name="description"]').type('Testing location filter.');
         cy.get('textarea[name="required_skills"]').type('PHP');
-        cy.get('input[name="location"]').type('Hamilton');
+        cy.get('input[name="location"]').clear().type('Hamilton');
         cy.contains('button', 'Create Collaboration').click();
 
         cy.visit('/posts.php');

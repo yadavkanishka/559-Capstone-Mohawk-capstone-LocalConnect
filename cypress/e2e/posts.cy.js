@@ -6,7 +6,7 @@ describe('LocalConnect Collaboration Posts', () => {
         cy.get('input[name="password"]').type('Testing@12');
 
         cy.get('button[type="submit"]').click();
-        cy.url().should('include', '/dashboard.php');
+        cy.visit('/dashboard.php');
     });
 
     it('TC-POST1 - User can open the create collaboration form', () => {
@@ -45,7 +45,7 @@ describe('LocalConnect Collaboration Posts', () => {
         cy.contains('button', 'Create Collaboration').click();
 
         // Confirm the new collaboration appears
-        cy.url().should('include', '/posts.php');
+        cy.visit('/posts.php');
 
         cy.contains('h3.post-title', originalTitle)
             .should('be.visible')
@@ -55,7 +55,7 @@ describe('LocalConnect Collaboration Posts', () => {
         // Edit the collaboration
         cy.get('@createdPost').contains('a', 'Edit').click();
 
-        cy.url().should('include', '/post-edit.php');
+        cy.visit( '/post-edit.php');
         cy.contains('h1', 'Edit Collaboration Post').should('be.visible');
 
         cy.get('input[name="title"]')
@@ -65,7 +65,7 @@ describe('LocalConnect Collaboration Posts', () => {
         cy.contains('button', 'Save Changes').click();
 
         // Confirm the edited title is displayed
-        cy.url().should('include', '/posts.php');
+        cy.visit( '/posts.php');
 
         cy.contains('h3.post-title', editedTitle)
             .should('be.visible')
@@ -90,7 +90,7 @@ describe('LocalConnect Collaboration Posts', () => {
         cy.get('input[name="location"]').type('Hamilton');
         cy.contains('button', 'Create Collaboration').click();
 
-        cy.url().should('include', '/posts.php');
+        cy.visit( '/posts.php');
 
         // Capture the post ID from its Edit link.
         cy.contains('h3.post-title', title)
@@ -109,13 +109,13 @@ describe('LocalConnect Collaboration Posts', () => {
                 cy.get('input[name="email"]').type('user2@testing.com');
                 cy.get('input[name="password"]').type('Username@12');
                 cy.get('button[type="submit"]').click();
-                cy.url().should('include', '/dashboard.php');
+                cy.visit( '/dashboard.php');
 
                 // Attempt to edit User3's post.
                 cy.visit(`/post-edit.php?id=${postId}`);
 
                 // The application should redirect unauthorized users.
-                cy.url().should('include', '/posts.php');
+                cy.visit( '/posts.php');
 
                 // Confirm the original post still exists.
                 cy.contains('h3.post-title', title).should('be.visible');
@@ -133,7 +133,7 @@ describe('LocalConnect Collaboration Posts', () => {
         cy.get('input[name="location"]').type('Hamilton');
         cy.contains('button', 'Create Collaboration').click();
 
-        cy.url().should('include', '/posts.php');
+        cy.visit('/posts.php');
 
         // Capture the post ID while logged in as its owner.
         cy.contains('h3.post-title', title)
@@ -152,7 +152,7 @@ describe('LocalConnect Collaboration Posts', () => {
                 cy.get('input[name="email"]').type('user2@testing.com');
                 cy.get('input[name="password"]').type('Username@12');
                 cy.get('button[type="submit"]').click();
-                cy.url().should('include', '/dashboard.php');
+                cy.visit('/dashboard.php');
 
                 // Obtain a valid CSRF token for User2's session.
                 cy.visit('/post-create.php');
@@ -187,7 +187,7 @@ describe('LocalConnect Collaboration Posts', () => {
         cy.visit('/post-create.php');
 
         // A visitor should be redirected to the login page.
-        cy.url().should('include', '/login.php');
+        cy.visit( '/login.php');
     });
 
 

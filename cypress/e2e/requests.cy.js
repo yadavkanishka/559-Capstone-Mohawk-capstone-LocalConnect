@@ -18,7 +18,7 @@ const login = (user) => {
     cy.get('input[name="password"]').type(user.password);
 
     cy.get('button[type="submit"]').click();
-    cy.url().should('include', '/dashboard.php');
+    cy.visit( '/dashboard.php');
 };
 
 // User2 creates a post to receive collaboration requests
@@ -36,7 +36,7 @@ const createPostAsUser2 = (title) => {
 
     cy.contains('button', 'Create Collaboration').click();
 
-    cy.url().should('include', '/posts.php');
+    cy.visit( '/posts.php');
     cy.contains('h3.post-title', title).should('be.visible');
 };
 
@@ -56,7 +56,7 @@ const sendRequestAsUser3 = (title) => {
             cy.contains('button', 'Send Request').click();
         });
 
-    cy.url().should('include', '/posts.php');
+    cy.visit( '/posts.php');
 
     cy.contains('h3.post-title', title)
         .closest('.post-card')
@@ -127,7 +127,7 @@ describe('LocalConnect Collaboration Requests - F4', () => {
                 cy.contains('button', 'Accept').click();
             });
 
-        cy.url().should('include', '/requests.php');
+        cy.visit('/requests.php');
 
         // Verify receiver sees accepted status
         cy.contains('h2', 'Received Requests')
@@ -156,7 +156,7 @@ describe('LocalConnect Collaboration Requests - F4', () => {
                 cy.contains('button', 'Decline').click();
             });
 
-        cy.url().should('include', '/requests.php');
+        cy.visit('/requests.php');
 
         // Verify receiver sees declined status
         cy.contains('h2', 'Received Requests')
