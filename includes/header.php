@@ -17,7 +17,7 @@ if (!isset($page_title)) {
 <body>
 
 
-<nav class="navbar">
+<nav class="navbar" aria-label="Main navigation">
     <div class="container">
         <a href="/index.php" class="brand">
             <span class="dot">L</span>
@@ -33,6 +33,9 @@ if (!isset($page_title)) {
                 <a class="nav-link" href="/post-create.php">Create Post</a>
                 <a class="nav-link" href="/dashboard.php">Dashboard</a>
                 <a class="nav-link" href="/requests.php">Requests</a>
+                <?php if (is_admin()): ?>
+                    <a class="nav-link" href="/admin.php">Admin</a>
+                <?php endif; ?>
             <?php else: ?>
                 <a class="nav-link" href="/login.php">Login</a>
                 <a class="nav-link" href="/register.php">Register</a>

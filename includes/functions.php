@@ -52,9 +52,18 @@ function verify_csrf() {
 
 // ---- Error logging (stored for administrative review) ----
 
+
 function log_error($level, $msg, $context = '') {
     try {
         $pdo = getDBConnection();
+
+        if (is_array($context) || is_object($context)) {
+            $context = json_encode(
+                $context,
+                JSON_UNESCAPED_UNICODE | JSON_PARTIAL_OUTPUT_ON_ERROR
+            );
+        }
+
         $stmt = $pdo->prepare(
             "INSERT INTO error_logs (level, message, context, created_at)
              VALUES (?, ?, ?, NOW())"
@@ -63,13 +72,20 @@ function log_error($level, $msg, $context = '') {
         $stmt->execute([
             $level,
             $msg,
-            is_string($context) ? $context : json_encode($context)
+            (string) $context
         ]);
-    } catch (Exception $e) {
-         // swallow logging failures
-    }
 
+        return true;
+
+    } catch (Throwable $e) {
+        error_log(
+            'LocalConnect logging failure: ' . $e->getMessage()
+        );
+
+        return false;
+    }
 }
+
 // ---- Misc ----
 function skills_to_array($s) {
     return array_values(

@@ -19,20 +19,34 @@ if (!$post_id) {
 }
 
 $pdo = getDBConnection();
-
 /*
- * Delete only if the post belongs to the logged-in user.
+ * Role-Based Access Control:
+ * Admins can delete any collaboration post.
+ * Regular users can delete only their own posts.
  */
-$stmt = $pdo->prepare("
-    DELETE FROM posts
-    WHERE id = ?
-      AND user_id = ?
-");
 
-$stmt->execute([
-    $post_id,
-    current_user()['id']
-]);
+if (is_admin()) {
+
+    $stmt = $pdo->prepare("
+        DELETE FROM posts
+        WHERE id = ?
+    ");
+
+    $stmt->execute([$post_id]);
+
+} else {
+
+    $stmt = $pdo->prepare("
+        DELETE FROM posts
+        WHERE id = ?
+          AND user_id = ?
+    ");
+
+    $stmt->execute([
+        $post_id,
+        current_user()['id']
+    ]);
+}
 
 if ($stmt->rowCount() === 0) {
     flash('error', 'Post not found or you do not have permission to delete it.');

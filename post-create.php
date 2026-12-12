@@ -33,6 +33,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // Validate description
     if ($description === '') {
         $errors[] = "Description is required.";
+    }elseif (strlen($description) > 5000) {
+        $errors[] = "Description must be 5000 characters or less.";
     }
 
     // Validate location

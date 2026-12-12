@@ -38,6 +38,8 @@ function validateRegistration($email, $password, $full_name) {
 
         if ($full_name === '') {
             $errors[] = "Full name is required.";
+        }elseif (strlen($full_name) > 150) {
+            $errors[] = "Full name must be 150 characters or less.";
         }
 
         if ($email === '') {

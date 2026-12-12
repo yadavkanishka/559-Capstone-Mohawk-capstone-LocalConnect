@@ -5,7 +5,7 @@ $message = "";
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     verify_csrf();
-    $email = trim($_POST['email']);
+    $email = strtolower(trim($_POST['email'] ?? ''));
     $userPassword = $_POST['password'];
     $full_name = trim($_POST['full_name']);
     $location = trim($_POST['location'] ?? '');
@@ -18,6 +18,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Validate email
     elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $message = "Please enter a valid email address.";
+    }
+    // Validate name length
+    elseif (strlen($full_name) > 100) {
+        $message = "Full name must be 100 characters or less.";
     }
 
     // Validate password

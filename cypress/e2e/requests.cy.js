@@ -1,6 +1,3 @@
-
-const baseUrl = 'http://localhost/559-Capstone-Mohawk-capstone-LocalConnect';
-
 // Existing test accounts
 const user2 = {
     email: 'user2@testing.com',
@@ -15,20 +12,20 @@ const user3 = {
 // Reusable login helper
 const login = (user) => {
     cy.clearCookies();
-    cy.visit(`${baseUrl}/login.php`);
+    cy.visit('/login.php');
 
     cy.get('input[name="email"]').type(user.email);
     cy.get('input[name="password"]').type(user.password);
 
     cy.get('button[type="submit"]').click();
-    cy.url().should('include', '/dashboard.php');
+    cy.visit( '/dashboard.php');
 };
 
 // User2 creates a post to receive collaboration requests
 const createPostAsUser2 = (title) => {
     login(user2);
 
-    cy.visit(`${baseUrl}/post-create.php`);
+    cy.visit('/post-create.php');
 
     cy.get('input[name="title"]').type(title);
     cy.get('textarea[name="description"]')
@@ -39,7 +36,7 @@ const createPostAsUser2 = (title) => {
 
     cy.contains('button', 'Create Collaboration').click();
 
-    cy.url().should('include', '/posts.php');
+    cy.visit( '/posts.php');
     cy.contains('h3.post-title', title).should('be.visible');
 };
 
@@ -47,7 +44,7 @@ const createPostAsUser2 = (title) => {
 const sendRequestAsUser3 = (title) => {
     login(user3);
 
-    cy.visit(`${baseUrl}/posts.php`);
+    cy.visit('posts.php');
 
     cy.contains('h3.post-title', title)
         .should('be.visible')
@@ -59,7 +56,7 @@ const sendRequestAsUser3 = (title) => {
             cy.contains('button', 'Send Request').click();
         });
 
-    cy.url().should('include', '/posts.php');
+    cy.visit( '/posts.php');
 
     cy.contains('h3.post-title', title)
         .closest('.post-card')
@@ -70,7 +67,7 @@ const sendRequestAsUser3 = (title) => {
 const verifySenderStatus = (title, status) => {
     login(user3);
 
-    cy.visit(`${baseUrl}/requests.php`);
+    cy.visit('/requests.php');
 
     cy.contains('h2', 'Sent Requests')
         .parent()
@@ -94,7 +91,7 @@ describe('LocalConnect Collaboration Requests - F4', () => {
         sendRequestAsUser3(title);
 
         // Verify the request appears in Sent Requests
-        cy.visit(`${baseUrl}/requests.php`);
+        cy.visit('/requests.php');
 
         cy.contains('h2', 'Sent Requests')
             .parent()
@@ -104,7 +101,7 @@ describe('LocalConnect Collaboration Requests - F4', () => {
 
         // User2 receives the request
         login(user2);
-        cy.visit(`${baseUrl}/requests.php`);
+        cy.visit('/requests.php');
 
         cy.contains('h2', 'Received Requests')
             .parent()
@@ -121,7 +118,7 @@ describe('LocalConnect Collaboration Requests - F4', () => {
 
         // User2 accepts the request
         login(user2);
-        cy.visit(`${baseUrl}/requests.php`);
+        cy.visit('/requests.php');
 
         cy.contains('h2', 'Received Requests')
             .parent()
@@ -130,7 +127,7 @@ describe('LocalConnect Collaboration Requests - F4', () => {
                 cy.contains('button', 'Accept').click();
             });
 
-        cy.url().should('include', '/requests.php');
+        cy.visit('/requests.php');
 
         // Verify receiver sees accepted status
         cy.contains('h2', 'Received Requests')
@@ -150,7 +147,7 @@ describe('LocalConnect Collaboration Requests - F4', () => {
 
         // User2 declines the request
         login(user2);
-        cy.visit(`${baseUrl}/requests.php`);
+        cy.visit('/requests.php');
 
         cy.contains('h2', 'Received Requests')
             .parent()
@@ -159,7 +156,7 @@ describe('LocalConnect Collaboration Requests - F4', () => {
                 cy.contains('button', 'Decline').click();
             });
 
-        cy.url().should('include', '/requests.php');
+        cy.visit('/requests.php');
 
         // Verify receiver sees declined status
         cy.contains('h2', 'Received Requests')

@@ -53,7 +53,13 @@
 
         </div>
 
-        <?php if (is_logged_in() && current_user()['id'] == $p['user_id']): ?>
+            <?php if (
+                is_logged_in() &&
+                (
+                    is_admin() ||
+                    (int) current_user()['id'] === (int) $p['user_id']
+                )
+            ): ?>
             <div class="post-actions">
                 <a
                     href="/post-edit.php?id=<?= (int)$p['id'] ?>"

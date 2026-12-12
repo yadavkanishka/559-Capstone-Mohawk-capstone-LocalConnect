@@ -7,6 +7,18 @@ $location = trim($_GET['location'] ?? '');
 $skill = trim($_GET['skill'] ?? '');
 $sort = $_GET['sort'] ?? 'date_desc';
 
+if (strlen($q) > 200) {
+    $q = substr($q, 0, 200);
+}
+
+if (strlen($location) > 100) {
+    $location = '';
+}
+
+if (strlen($skill) > 100) {
+    $skill = '';
+}
+
 $where = [];
 $params = [];
 if ($q !== '') {
