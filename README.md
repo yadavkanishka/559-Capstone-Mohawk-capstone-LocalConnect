@@ -1,53 +1,138 @@
-## Development Log
+# LocalConnect
 
-** Day1 (milestone 1)
-- Project setup 
-- Set up GitHub repository and project folder structure.
-- Configured local development environment using MAMP (Apache + MySQL + PHP).
-- Connected project folder inside MAMP's htdocs directory for local testing with my github desktop . 
+### A Local Collaboration Platform
 
-** Database Setup & Connection
--  Designed and created the `users` table schema (`database/schema.sql`), including fields for email, hashed password, full name, location, interests, biography, role, and email verification status
-- Created the `localconnect` database in MySQL via phpMyAdmin
-- Wrote `config/db.php` to establish a PDO-based connection between PHP and MySQL
-- Verified the connection with a test script (`test.php`) — confirmed successful connection to the database
+LocalConnect is a web-based collaboration platform developed as part of the Computer Systems Technology – Software Development Capstone at Mohawk College. It enables users to discover collaboration opportunities, create project listings, share their skills, and connect with people based on their interests and location.
 
-**Authentication & Validation
-- Implemented user registration with email and required-field validation.
-- Added password complexity validation and secure password hashing.
-- Implemented user login using password verification and PHP sessions.
-- Added protected dashboard access and logout functionality.
-- Added authentication and role-based access helper functions.
-- Added CSRF protection and XSS-safe output handling.
+**Live Application:** https://localconnect-ufby.onrender.com/
 
-**Testing
-- Added Jest tests for password validation.
-- Added Cypress tests for valid and invalid login scenarios.
-- Verified protected dashboard access after successful login.
+**GitHub Repository:** https://github.com/yadavkanishka/559-Capstone-Mohawk-capstone-LocalConnect
 
-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-** Day2 (milestone 2)
-- Added config/config.php to start sessions and load all shared files in one place.
-- Added includes/db_init.php to create the posts, requests, password_reset_tokens and error_logs tables automatically.
-- Added sample data (an admin, 3 sample users and 4 sample posts) so the site is not empty when testing.
+---
 
-**User Profile
-- Added a "My Profile" page (profile.php) where a logged-in user can update their name, location, skills, interests and biography.
-- Added a public profile page (user-profile.php) that shows a member's public info and their posts.
-- Added profile validation (length limits for each field) and a "Profile not found" page for bad links.
+## Project Overview
 
-**Collaboration Posts
-- Added create post (post-create.php) with title, description, required skills and location.
-- Added a posts page (posts.php) that shows all posts as cards.
-- Added edit post (post-edit.php) and delete post (post-delete.php).
-- Users can only edit or delete their own posts, and logged-out users cannot create posts.
+LocalConnect provides a centralized platform where users can create profiles, publish collaboration opportunities, browse projects, and manage collaboration requests.
 
-**Dashboard & Navigation
-- Dashboard now shows the user's post count and their 5 latest posts.
-- Home page shows the 3 latest posts.
-- Navigation bar changes depending on whether the user is logged in.
+The application includes authentication, profile management, collaboration post management, search functionality, and administrative capabilities.
 
-**Testing
-- Added Jest tests for profile validation (empty name and too-long fields).
-- Added Cypress tests for the profile page (open, save, and data stays after reload).
-- Added Cypress tests for posts (create, edit, delete, and blocking other users' posts).
+## Features
+
+### User Authentication
+- User registration and login.
+- Password validation and secure password hashing.
+- Session-based authentication.
+- Protected pages and logout functionality.
+- Role-based access control.
+
+### User Profile Management
+- Create and update user profiles.
+- Manage personal information, skills, interests, location, and biography.
+- View public member profiles.
+
+### Collaboration Posts
+- Create, view, edit, and delete collaboration posts.
+- Display collaboration opportunities.
+- Restrict post modifications to their owners.
+
+### Collaboration Requests
+- Send collaboration requests to other users.
+- Manage received and sent requests.
+- Accept or decline collaboration requests.
+
+### Search and Discovery
+- Search collaboration opportunities.
+- Filter and sort available posts.
+- Discover projects based on relevant information such as skills and location.
+
+### Administration
+- Administrator access and role-based permissions.
+- User and content management capabilities.
+
+## Technology Stack
+
+| Category | Technology |
+
+| Frontend | HTML, CSS, JavaScript |
+| Backend | PHP |
+| Database | MySQL |
+| Database Hosting | Aiven |
+| Application Hosting | Render |
+| Local Development | MAMP |
+| Version Control | Git and GitHub |
+| Unit Testing | Jest |
+| Functional Testing | Cypress |
+| HTTP Request Testing | Postman |
+| Security Assessment | OWASP ZAP |
+| Performance and Accessibility Auditing | Google Lighthouse |
+
+## Application Architecture
+
+LocalConnect uses a PHP-based server-side architecture with a MySQL relational database.
+
+- **Frontend:** HTML, CSS, and JavaScript provide the user interface.
+- **Backend:** PHP manages application logic, authentication, session handling, form processing, and database operations.
+- **Database:** MySQL stores user accounts, profiles, collaboration posts, requests, and other application data.
+- **Deployment:** The PHP application is hosted on Render, while the MySQL database is hosted through Aiven.
+
+## Local Installation and Setup
+
+### Prerequisites
+
+- MAMP or another local PHP and MySQL development environment.
+- PHP with PDO MySQL support.
+- MySQL.
+- Git.
+
+### 1. Clone the Repository
+
+git clone https://github.com/yadavkanishka/559-Capstone-Mohawk-capstone-LocalConnect.git
+
+
+### 2. Move the Project
+
+Place the project folder inside the MAMP htdocs directory.
+
+### 3. Create the Database
+
+1. Start Apache and MySQL through MAMP.
+2. Open phpMyAdmin.
+3. Create a database named localconnect.
+4. Import the database schema from database/schema.sql
+
+### 4. Configure Database Connection
+
+Update the database configuration in:
+
+config/db.php
+
+
+Configure the appropriate database host, database name, username, and password for your local MySQL environment.
+
+
+### 5. Run the Application
+
+Start Apache and MySQL in MAMP and open:
+
+http://localhost/559-Capstone-Mohawk-capstone-LocalConnect/
+
+
+## Testing
+
+The application was evaluated using several testing tools:
+
+| Testing Tool | Purpose |
+
+| Jest | Unit testing for password and profile validation, and logging |
+| Cypress | Functional testing of login, profiles, posts, requests, search, UI, and security scenarios |
+| Postman | HTTP GET and POST request testing |
+| OWASP ZAP | Passive security assessment |
+| Google Lighthouse | Performance, accessibility, best practices, and SEO evaluation |
+
+### Automated Testing Results
+
+- **Jest:** 15 tests passed across 3 test suites.
+- **Cypress:** 35 tests passed across 7 test specification files.
+
+OWASP ZAP and Lighthouse were also used to identify areas for security and accessibility improvements.
+
